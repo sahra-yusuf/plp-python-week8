@@ -1,0 +1,92 @@
+PERSONAL MINI-TOOLKIT — BLUEPRINT
+==================================
+
+TOOLS (four — the brief requires three or more)
+------------------------------------------------
+1. Notes
+   One sentence: Add short notes, list them all, or clear them.
+
+2. To-Do List
+   One sentence: Add tasks, mark them done, remove them, and list them
+   with [ ] / [x] marks.
+
+3. Calculator
+   One sentence: Ask for two numbers and an operator, then print the
+   result.
+
+4. Number Stats
+   One sentence: Collect numbers until the user presses Enter on a
+   blank line, then report count, sum, average, min and max.
+
+EXACT MENU TEXT
+---------------
+The main menu the program will show:
+
+    ================================
+         PERSONAL MINI-TOOLKIT
+    ================================
+      1. Notes
+      2. To-Do List
+      3. Calculator
+      4. Number Stats
+      q. Quit
+
+    Choose a tool: _
+
+CONCEPTS EACH TOOL USES
+-----------------------
+1. Notes
+   - loop: yes (sub-menu loops until user goes back)
+   - conditional: yes (checks a/b/c/d, empty note, list is empty)
+   - list: yes (notes list grows and shrinks at runtime)
+   - f-string: yes (shows note count and numbered notes)
+
+2. To-Do List
+   - loop: yes (sub-menu loops)
+   - conditional: yes (checks a-e, task number is valid, done flag)
+   - list: yes (todos list grows/shrinks/changes at runtime)
+   - f-string: yes ([ ] / [x] marks and task numbers)
+
+3. Calculator
+   - loop: no (single interaction)
+   - conditional: yes (picks + - * /, checks divide by zero,
+                    checks numbers parse as floats)
+   - list: no
+   - f-string: yes (result message)
+
+4. Number Stats
+   - loop: yes (keeps asking for numbers until blank line)
+   - conditional: yes (blank line ends the loop, invalid input ignored,
+                    empty list handled)
+   - list: yes (numbers list grows at runtime)
+   - f-string: yes (results block)
+
+CONCEPT COVERAGE (Part C checklist)
+-----------------------------------
+[OK] At least one tool uses a loop      -> Notes, To-Do, Number Stats
+[OK] At least one tool uses a changing list -> Notes, To-Do, Number Stats
+[OK] At least one tool uses conditionals     -> all four tools
+[OK] Every message uses an f-string          -> yes throughout
+
+CONTROL FLOW (how the menu loop works)
+--------------------------------------
+main():
+    print a welcoming message
+    loop forever:
+        show main menu
+        read choice
+        if choice == "1":   notes_tool()
+        elif choice == "2": todo_tool()
+        elif choice == "3": calculator_tool()
+        elif choice == "4": stats_tool()
+        elif choice == "q": print goodbye; break
+        else:               print a polite message, loop again
+
+Every tool RETURNS to the menu when it is done — no tool ends the
+program. Only "q" quits.
+
+INVALID-CHOICE HANDLING
+-----------------------
+Any choice that is not 1, 2, 3, 4, or q prints:
+    "Please choose 1-4, or q to quit."
+and the menu is shown again. The program never crashes.
